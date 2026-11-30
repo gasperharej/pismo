@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="sl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#203d35">
+  <title>Pismo svetemu Miklavžu</title>
+  <link rel="preload" href="./pisava/Z003-MediumItalic.otf" as="font" type="font/otf" crossorigin>
+  <style>
+    @font-face {
+      font-family: "Pisana";
+      src: local("Z003 Medium Italic"), url("./pisava/Z003-MediumItalic.otf") format("opentype");
+      font-display: swap;
+    }
+    :root {
+      color-scheme: light;
+      --paper: #fcf5e6;
+      --pine: #284c40;
+      --ink: #3a352d;
+      --red: #8c3c32;
+      --line: #d7cbb2;
+      --hand: "Pisana", "Apple Chancery", "Segoe Print", cursive;
+      font-family: var(--hand);
+      color: var(--ink);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100svh;
+      padding: clamp(1.25rem, 6vw, 5rem) 1rem;
+      display: grid;
+      place-items: center;
+      background-color: #203d35;
+      background-image:
+        repeating-linear-gradient(42deg, transparent 0 3px, #d1c29a05 3px 4px),
+        repeating-linear-gradient(-46deg, transparent 0 4px, #182c290e 4px 6px),
+        radial-gradient(ellipse at 42% 24%, #39584a, #203d35 62%, #172f29);
+    }
+    main { width: min(100%, 40rem); }
+    .letter {
+      position: relative;
+      padding: clamp(1.8rem, 8vw, 4.1rem);
+      color: var(--ink);
+      background: linear-gradient(112deg, #fff9ec, #f7efde);
+      box-shadow: 2px 3px 0 #cbbfa6, 4px 6px 0 #ece0c8, 0 1.4rem 3.8rem #0f211f70;
+      background-clip: padding-box;
+    }
+    .letter::before {
+      content: "";
+      position: absolute;
+      inset: .65rem;
+      border: 1px solid var(--line);
+      pointer-events: none;
+    }
+    .letterhead {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: .5rem;
+      margin-bottom: clamp(1.25rem, 4vw, 2.6rem);
+    }
+    .postmark {
+      width: 5.35rem;
+      aspect-ratio: 1;
+      display: grid;
+      align-content: center;
+      justify-items: center;
+      border: 3px double currentColor;
+      border-radius: 50%;
+      color: var(--red);
+      text-align: center;
+      font: 600 .7rem/1.35 "IBM Plex Mono", ui-monospace, monospace;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      transform: rotate(-11deg);
+    }
+    .postmark b { font: 1.7rem/1 var(--hand); }
+    .stamp {
+      display: block;
+      width: clamp(4.5rem, 14vw, 6.5rem);
+      aspect-ratio: 1;
+      padding: .45rem;
+      background-color: #e9e1cc;
+      background-image: url("./znamka.webp");
+      background-size: calc(100% - .85rem) calc(100% - .85rem);
+      background-position: center;
+      background-repeat: no-repeat;
+      mask:
+        radial-gradient(circle at 3px 3px, transparent 2px, #000 2.6px) -3px -3px / 9px 9px,
+        linear-gradient(#000 0 0) center / calc(100% - 7px) calc(100% - 7px) no-repeat;
+      transform: rotate(6deg);
+    }
+    h1 {
+      margin: 0 0 1.1rem;
+      color: var(--pine);
+      font: 400 clamp(2.8rem, 8vw, 4.45rem)/1.12 var(--hand);
+    }
+    .message, footer { font-size: clamp(1.42rem, 3vw, 1.65rem); line-height: 1.4; }
+    .message p { margin: 0; }
+    .wishes { list-style: none; padding: 0; margin: 1.25rem 0 0; }
+    .wishes li {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: .75rem;
+      border-top: 1px solid var(--line);
+      padding: .85rem 0;
+    }
+    .wishes li > div { min-width: 0; }
+    .wish-name { overflow-wrap: anywhere; color: var(--pine); }
+    a.wish-name {
+      display: inline-block;
+      padding: .15em .45em 0;
+      border: 1px solid #789384;
+      border-radius: .25rem;
+      background: #eaf0e3;
+      text-decoration: none;
+    }
+    a.wish-name:hover { background: #d9e6d6; }
+    a.wish-name:focus-visible { outline: 2px solid var(--red); outline-offset: 3px; }
+    .detail { display: block; margin-top: .25rem; font-size: .88em; }
+    .product-photo {
+      flex: none;
+      width: clamp(3.7rem, 15vw, 5.35rem);
+      height: auto;
+      aspect-ratio: 1;
+      object-fit: contain;
+      padding: .18rem;
+      background: white;
+      border: 1px solid #d8cfbd;
+    }
+    footer {
+      border-top: 1px solid var(--line);
+      margin-top: .25rem;
+      padding-top: 1.2rem;
+      color: var(--red);
+    }
+
+    /* The open letter is the default, including for readers who reduce motion. */
+    .intro { display: none; }
+    @media (prefers-reduced-motion: no-preference) {
+      .intro {
+        position: fixed;
+        z-index: 2;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        pointer-events: none;
+        animation: put-away .48s 2.06s ease-in both;
+      }
+      .envelope {
+        isolation: isolate;
+        position: relative;
+        width: min(77vw, 25rem, 82vh);
+        aspect-ratio: 1.65;
+        perspective: 45rem;
+        border-radius: .2rem;
+        background: #c6ad87;
+        box-shadow: 0 1rem 3rem #10281e8c;
+        transform: rotate(-3deg);
+      }
+      .insert {
+        position: absolute;
+        inset: 5% 5% 3%;
+        padding: 8% 7%;
+        background: var(--paper);
+        border: .35rem double var(--line);
+        color: var(--pine);
+        font: clamp(1.55rem, 5vw, 2.45rem)/1.15 var(--hand);
+        animation: take-out .95s 1.15s cubic-bezier(.27,.02,.2,1) both;
+      }
+      .pocket, .pocket::before, .flap, .flap::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+      }
+      .pocket {
+        z-index: 1;
+        background: linear-gradient(105deg, #ecdec4, #dec6a1);
+        clip-path: polygon(0 0, 50% 54%, 100% 0, 100% 100%, 0 100%);
+      }
+      .pocket::before {
+        background: linear-gradient(160deg, #e3cfaf, #f2e3c9);
+        clip-path: polygon(0 100%, 50% 43%, 100% 100%);
+      }
+      .address {
+        position: absolute;
+        z-index: 2;
+        bottom: 11%;
+        width: 100%;
+        color: #5a493d;
+        text-align: center;
+        font: clamp(1.2rem, 4vw, 1.75rem)/1.2 var(--hand);
+      }
+      .envelope .stamp {
+        position: absolute;
+        z-index: 2;
+        right: 4%;
+        bottom: 6%;
+        width: 14%;
+      }
+      .flap {
+        z-index: 3;
+        height: 57%;
+        transform-origin: top;
+        animation: unfold .7s .55s ease-in-out both;
+      }
+      .flap::before {
+        clip-path: polygon(0 0, 100% 0, 50% 100%);
+        background: linear-gradient(168deg, #f6e9d2, #dbc4a1);
+      }
+      .seal {
+        position: absolute;
+        left: 50%;
+        bottom: -.85rem;
+        display: grid;
+        place-items: center;
+        width: clamp(2.1rem, 7vw, 3rem);
+        aspect-ratio: 1;
+        transform: translateX(-50%);
+        border-radius: 47% 52% 46% 49%;
+        border: 3px solid #853932;
+        background: radial-gradient(ellipse at 35% 25%, #ae5d4a, #8a362f);
+        color: #edc3a0;
+        box-shadow: inset 0 0 0 1px #bd7760, 0 2px 3px #64352666;
+        font-size: 1.3rem;
+      }
+      .letter { animation: read-letter .65s 2.13s cubic-bezier(.2,.65,.25,1) both; }
+      @keyframes unfold {
+        0% { transform: rotateX(0); }
+        60% { z-index: 3; }
+        61%, 100% { z-index: -1; }
+        100% { transform: rotateX(166deg); }
+      }
+      @keyframes take-out {
+        from { transform: translateY(0); }
+        to { transform: translateY(-54%) rotate(3deg); }
+      }
+      @keyframes put-away {
+        from { opacity: 1; }
+        to { opacity: 0; visibility: hidden; transform: translateY(1.1rem); }
+      }
+      @keyframes read-letter {
+        from { opacity: 0; visibility: hidden; transform: translateY(1.6rem) scale(.96); }
+        to { opacity: 1; visibility: visible; transform: none; }
+      }
+    }
+    @media print {
+      body { display: block; background: white; padding: 0; }
+      main { width: 100%; }
+      .intro { display: none; }
+      .letter { animation: none; box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="intro" aria-hidden="true">
+    <div class="envelope">
+      <div class="insert">Dragi Miklavž,</div>
+      <div class="pocket"></div>
+      <div class="address">Za svetega Miklavža</div>
+      <div class="stamp"></div>
+      <div class="flap"><span class="seal">✶</span></div>
+    </div>
+  </div>
+  <main>
+    <article class="letter" aria-labelledby="greeting">
+      <div class="letterhead" aria-hidden="true">
+        <div class="postmark"><span>Pošta</span><b>6</b><span>dec.</span></div>
+        <div class="stamp"></div>
+      </div>
+      <h1 id="greeting">Dragi Miklavž,</h1>
+      <div class="message">
+        <p>letos sem bil priden in zvečer ti bom nastavil pehar. Želim si, da bi me zjutraj v njem pričakale tele štiri stvari.</p>
+        <ul class="wishes" aria-label="Moje želje">
+          <li>
+            <div>
+              <a class="wish-name" href="https://www.ikea.com/si/sl/p/myggbett-senzor-za-vrata-okna-pametno-00624705/">Myggbett</a>
+              <span class="detail">1 senzor za vrata in okna</span>
+            </div>
+            <img class="product-photo" src="./slike/00624705.jpg" width="100" height="100" alt="Dva bela dela senzorja za vrata in okna">
+          </li>
+          <li>
+            <div>
+              <a class="wish-name" href="https://www.ikea.com/si/sl/p/timmerflotte-senzor-temperature-vlaznosti-pametno-60618952/">Timmerflotte</a>
+              <span class="detail">1 senzor temperature in vlažnosti</span>
+            </div>
+            <img class="product-photo" src="./slike/60618952.jpg" width="100" height="100" alt="Okrogel bel senzor z digitalnim prikazom">
+          </li>
+          <li>
+            <div>
+              <a class="wish-name" href="https://www.ikea.com/si/sl/p/ladda-polnilna-baterija-hr03-aaa-1-2-v-90509819/">Ladda</a>
+              <span class="detail">1 pakiranje štirih polnilnih baterij AAA, 750 mAh</span>
+            </div>
+            <img class="product-photo" src="./slike/90509819.jpg" width="100" height="100" alt="Štiri sive polnilne baterije AAA">
+          </li>
+          <li>
+            <div>
+              <span class="wish-name">Bombažno spodnje perilo</span>
+              <span class="detail">1 kos</span>
+            </div>
+          </li>
+        </ul>
+      </div>
+      <footer>Hvala, dragi Miklavž, da se vsako leto spomniš name!</footer>
+    </article>
+  </main>
+</body>
+</html>
